@@ -1,0 +1,63 @@
+{
+ "what": "Frozen Gen4 prediction, Jeddah E-Prix race 1 (18 Dec 2026). Pole = fastest qualifying duel lap. Never re-frozen; scored once on 20 Dec.",
+ "prereg": "docs/prereg/step35-fe-2026-11-25.md \u00a75 (branch step35-fe); method central 18:40/19:00 (25 Nov)",
+ "frozenAt": "2026-12-15 KST (scheduled freeze)",
+ "modelBranch": "step35-fe-D",
+ "modelCommit": "9f51f7730c4318993b60685c4e705c5a3e074059",
+ "pole": {
+  "predS": 68.604,
+  "band90S": [
+   66.477,
+   71.528
+  ],
+  "bandPct": [
+   -3.1,
+   4.26
+  ],
+  "car": {
+   "mode": "Qualifying",
+   "powerKW": 600,
+   "aero": "hdf",
+   "mass": 1046,
+   "frontMaxW": 250000,
+   "brakeAxle": {
+    "rearMaxW": 350000,
+    "eta": 0.95
+   },
+   "muY": 1.6,
+   "clA": 4.4,
+   "cdA": 1.1
+  },
+  "mode": "qualifying duel, 600 kW (SR 23.5\u201323.6), HDF bodywork"
+ },
+ "racePace": {
+  "method": "constant ratio (primary; physics energy model report-only)",
+  "lapS": 74.271,
+  "band90S": [
+   71.06,
+   77.255
+  ]
+ },
+ "inputs": {
+  "jeddahBulletins": "not published by 14 Dec (FE results catalog held only R00 Madrid Testing; noticeboard not read: needs owner approval) \u2192 FE_GEN4_MODES unchanged, labelled assumptions",
+  "jeddahMap": "Season 12 map, length 3001 m (no Season 13 map published) \u2192 unchanged",
+  "labels": "power/axles/mass/regen = rule; grip \u03bcy 1.6, HDF ClA 4.4 / CdA 1.1, \u03b7, G (Gen3 Evo bias) and T (Jeddah track factor) carry-over = assumption",
+  "openFlags": "rule 08:38 flags raised 26 Nov, no central decision before the freeze: HDF ClA 4.4 above the 3.0 tender target (partly lap-derived); G and T are lap factors without a physical window"
+ },
+ "fit": {
+  "flags": "LAPSIM_FE_AXLE=v1 LAPSIM_FE_BRAKE=on (D+E), LAPSIM_FE_GEN4_RULES=on",
+  "G_gen3evo": 0.0181,
+  "bandModelPct": [
+   -2.22,
+   3.44
+  ],
+  "reproducesStoredPrediction": true
+ },
+ "sha256": {
+  "fe-data.js (D+E rebuild)": "dce6e493ea86c01d73a7bf34ccdeb63901072274c9be5622bb41150a7bb91413",
+  "fe-fit.json (D+E rebuild)": "dc904cc83bb42fcf0f73d09598f588a81a4f35f550925e777bc244baafd754b3",
+  "worker/lapsim/fe-gen4.js": "c9b3c908148a6e344639dcaa1ff9775a79223f8fe062d5859aa359bf88fbed2d",
+  "worker/lapsim/kernel.js": "8ab6b0c8e45c7673be7802aabdf91afcc32b3e3a645107f9739d58e95f4f689a"
+ },
+ "noGen4Fit": "No Gen4 lap was used to fit anything."
+}
