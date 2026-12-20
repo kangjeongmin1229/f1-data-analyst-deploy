@@ -1,0 +1,21 @@
+name: Formula E Jeddah R1 rows (step 35 score)
+# Parsed lap rows only (no raw files). Runs only on the fork branch fe-fetch/jeddah**.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['fe-fetch/jeddah**']
+permissions:
+  contents: read
+jobs:
+  rows:
+    if: github.repository == 'kangjeongmin1229/f1-data-analyst-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm ci --silent
+      - run: node scripts/sim/learn/fetch-fe-jeddah-r1.mjs
+      - uses: actions/upload-artifact@v4
+        with: {name: fe-jeddah-r1-rows, path: fe-jeddah-r1-rows.json, retention-days: 30}
